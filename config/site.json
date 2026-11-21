@@ -81,10 +81,10 @@
   },
   "mid_month_note": "Signing up mid-month? You get a kit right away, built from the latest TRREB report.",
   "cancellation": {
-    "status": "CONFIRMED 2026-11-14",
-    "notice_days": 7,
-    "short": "Cancel with 7 days’ notice.",
-    "faq": "Give us 7 days’ notice before your next billing date and you won’t be billed again."
+    "status": "CONFIRMED 2026-11-21 (Brock): cancel anytime in the Stripe billing portal, no notice period",
+    "portal_url": "https://billing.stripe.com/p/login/5kQeVc6is08AazF0Pl7kc00",
+    "short": "Cancel anytime in the billing portal.",
+    "faq": "Cancel anytime in the billing portal. Your plan stays active until the end of the period you’ve paid for. No refunds or proration for partial months."
   },
   "contact_email": "brock@marketstories.ca",
   "mailing_address": {
