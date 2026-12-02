@@ -222,3 +222,17 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .ig__car:focus-vis
   .ba__stat { grid-column: 1; grid-row: 2; margin-top: 40px; align-self: start; }
   .ba__grid { grid-column: 2; grid-row: 1 / span 2; }
 }
+
+/* December 2026: why-winter band + starter offer line */
+.winter { padding-top: 8px !important; padding-bottom: 36px !important; }
+.winter__in { border-top: 2px solid var(--ink); padding-top: 22px; }
+.winter h2 { margin-bottom: 14px; }
+.winter__list { list-style: none; margin: 0; padding: 0; display: grid; row-gap: 14px; }
+.winter__list li { font-size: 1.1875rem; line-height: 1.45; padding-left: 22px; position: relative; max-width: 34rem; }
+.winter__list li::before { content: ""; position: absolute; left: 0; top: .55em; width: 10px; height: 10px; border-radius: 3px; background: var(--signal); }
+.plans .dec { font-weight: 700; line-height: 1.4; border-left: 4px solid var(--signal); padding: 2px 0 2px 14px; margin: 0 0 18px; max-width: 34rem; }
+@media (min-width: 960px) {
+  .winter__in { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 2fr); column-gap: 32px; }
+  .winter__list { grid-template-columns: repeat(3, 1fr); column-gap: 28px; }
+  .v7 .plans .dec { grid-column: 1; margin: 18px 0 0; }
+}
