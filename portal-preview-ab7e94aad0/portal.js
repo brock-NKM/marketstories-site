@@ -1,5 +1,5 @@
 /* Market Stories client portal v2.0. No build step, no framework: one static page that talks to Supabase.
-   - Sign-in: email magic link or the 6-digit code from the same email (supabase-js, implicit flow so the
+   - Sign-in: email magic link or the code from the same email (6 to 10 digits; the project sets the length) (supabase-js, implicit flow so the
      link works even if the email app opens it in a different browser).
    - First sign-in: "Confirm your details" (name, title, brokerage, licence line) before anything else.
    - Home: what needs you, as a queue. Review: every item this month. Brand: send us files. Account: details, billing.
@@ -115,24 +115,24 @@
     show(h("section", { class: "signin" },
       h("p", { class: "kick", text: "Client portal" }),
       h("h1", { text: "Sign in to see your posts." }),
-      h("p", { class: "signin__lede", text: "We’ll email you a sign-in link and a 6-digit code." }),
+      h("p", { class: "signin__lede", text: "We’ll email you a sign-in link and a code." }),
       notice ? h("p", { class: "form__err", role: "alert", text: notice }) : null,
       form,
       helpLine("Trouble signing in? Email ")));
   }
   function renderSent() {
     var err = h("p", { class: "form__err", role: "alert", hidden: true });
-    var code = h("input", { class: "input input--code", id: "code", name: "code", inputmode: "numeric", autocomplete: "one-time-code", pattern: "[0-9]*", maxlength: "6", required: true, "aria-describedby": "codehelp" });
+    var code = h("input", { class: "input input--code", id: "code", name: "code", inputmode: "numeric", autocomplete: "one-time-code", pattern: "[0-9]*", maxlength: "10", required: true, "aria-describedby": "codehelp" });
     var go = h("button", { class: "btn btn--signal btn--block", type: "submit", text: "Sign in" });
     var form = h("form", { class: "form", novalidate: true, onsubmit: function (e) {
       e.preventDefault(); err.hidden = true;
       var v = code.value.replace(/\D/g, "");
-      if (v.length !== 6) { err.textContent = "The code has 6 digits."; err.hidden = false; code.focus(); return; }
+      if (v.length < 6 || v.length > 10) { err.textContent = "Type the code from the email (numbers only)."; err.hidden = false; code.focus(); return; }
       busy(go, true, "Signing in…");
       sb.auth.verifyOtp({ email: S.email, token: v, type: "email" }).then(function (r) {
         if (r.error) { busy(go, false); err.textContent = "That code didn’t work. Check it, or ask for a new email."; err.hidden = false; code.select(); }
       });
-    } }, h("label", { for: "code", text: "6-digit code" }), code, err, go);
+    } }, h("label", { for: "code", text: "Code from the email" }), code, err, go);
     show(h("section", { class: "signin" },
       h("p", { class: "kick", text: "Client portal" }),
       h("h1", { text: "Check your inbox." }),
