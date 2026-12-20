@@ -29,6 +29,30 @@
 <script id="ms-config" type="application/json">{"TALLY_FORM_ID": "LD788l", "CONTACT_EMAIL": "brock@marketstories.ca", "VIBES": {"luxury": ["serif", "navy"], "local": ["modern", "sand"], "data": ["bold", "lime"], "minimal": ["modern", "white"]}, "PALETTES": {"navy": ["#1F2A44", "#F6F1E7", "#D4B062"], "forest": ["#1E3B2F", "#F4EFE3", "#D9B26F"], "sand": ["#EFE6D8", "#2E241D", "#B4532F"], "white": ["#FFFFFF", "#14213D", "#2F5BEA"], "blush": ["#262626", "#F7EDE8", "#E8A598"], "lime": ["#0F0F0F", "#F2F2F2", "#C8F560"]}}</script>
 <script src="/assets/js/site.js" defer></script>
 <script src="/assets/js/v7.js" defer></script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1157444637065778');
+fbq('track', 'PageView');
+document.addEventListener('click', function (ev) {
+  var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="buy.stripe.com"]') : null;
+  if (!a) return;
+  var label = (a.textContent || '').replace(/\s+/g, ' ').trim();
+  var name = /growth/i.test(label) ? 'Growth' : /essentials/i.test(label) ? 'Essentials' : (label || 'Stripe checkout');
+  try { fbq('track', 'InitiateCheckout', { content_name: name }); } catch (err) {}
+}, true);
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1157444637065778&ev=PageView&noscript=1"
+alt="" /></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body class="v7">
 <a class="skip" href="#main">Skip to content</a>
